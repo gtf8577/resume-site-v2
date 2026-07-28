@@ -1,7 +1,7 @@
 <template>
   <div class="app-root">
-    <!-- Three.js ballpit background -->
-    <BallpitBackground />
+    <!-- Hyperspeed background -->
+    <HyperspeedBackground />
 
     <!-- Custom cursor follower -->
     <MouseGlow />
@@ -41,7 +41,7 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import data from './data/resume.json'
 import MouseGlow from './components/MouseGlow.vue'
-import BallpitBackground from './components/BallpitBackground.vue'
+import HyperspeedBackground from './components/HyperspeedBackground.vue'
 import AppNav from './components/AppNav.vue'
 import HeroSection from './components/HeroSection.vue'
 import AboutSection from './components/AboutSection.vue'

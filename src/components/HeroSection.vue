@@ -16,6 +16,27 @@
       <div class="hero-tags reveal" :class="{ 'is-revealed': revealed }" style="transition-delay: 0.7s">
         <span v-for="tag in data.hero.tags" :key="tag" class="hero-tag">{{ tag }}</span>
       </div>
+      <div class="hero-cta reveal" :class="{ 'is-revealed': revealed }" style="transition-delay: 0.85s">
+        <SpecularButton
+          size="lg"
+          radius="18"
+          tint="#0a84ff"
+          tintOpacity="0.08"
+          textColor="#f0f0fa"
+          lineColor="#0a84ff"
+          baseColor="#334466"
+          :intensity="1.2"
+          :shineSize="12"
+          :shineFade="35"
+          :thickness="1.2"
+          :speed="0.3"
+          :followMouse="true"
+          :proximity="300"
+          @click="$emit('scroll-down')"
+        >
+          了解更多
+        </SpecularButton>
+      </div>
     </div>
 
     <!-- Scroll indicator -->
@@ -26,6 +47,8 @@
 </template>
 
 <script setup>
+import SpecularButton from './SpecularButton.vue'
+
 defineProps({ data: Object, revealed: Boolean, scrolled: Boolean })
 defineEmits(['scroll-down'])
 </script>
@@ -99,6 +122,10 @@ defineEmits(['scroll-down'])
   border-color: rgba(255,255,255,0.15);
   color: var(--text-primary);
   transform: translateY(-2px);
+}
+
+.hero-cta {
+  margin-top: 48px;
 }
 
 /* Scroll indicator */

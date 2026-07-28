@@ -11,37 +11,51 @@
         <div
           v-for="(proj, idx) in data.projects"
           :key="idx"
-          class="proj-card reveal"
+          class="proj-card-wrapper reveal"
           :class="{ 'is-revealed': isRevealed }"
           :style="{ transitionDelay: (0.2 + idx * 0.12) + 's' }"
         >
-          <!-- Header -->
-          <div class="proj-header">
-            <h3 class="proj-name">{{ proj.name }}</h3>
-            <div class="proj-meta">
-              <span class="proj-role">{{ proj.role }}</span>
-              <span class="proj-sep">·</span>
-              <span class="proj-period">{{ proj.period }}</span>
+          <BorderGlow
+            :borderRadius="28"
+            backgroundColor="rgba(11,11,24,0.95)"
+            glowColor="225 60 55"
+            :glowRadius="30"
+            :glowIntensity="0.8"
+            :coneSpread="20"
+            :edgeSensitivity="25"
+            :colors="['#0a84ff', '#6366f1', '#8b5cf6']"
+            :fillOpacity="0.3"
+          >
+            <div class="proj-card">
+              <!-- Header -->
+              <div class="proj-header">
+                <h3 class="proj-name">{{ proj.name }}</h3>
+                <div class="proj-meta">
+                  <span class="proj-role">{{ proj.role }}</span>
+                  <span class="proj-sep">·</span>
+                  <span class="proj-period">{{ proj.period }}</span>
+                </div>
+              </div>
+
+              <!-- Stats -->
+              <div class="proj-stats">
+                <div v-for="stat in proj.stats" :key="stat.label" class="proj-stat">
+                  <span class="stat-value">{{ stat.value }}</span>
+                  <span class="stat-label">{{ stat.label }}</span>
+                </div>
+              </div>
+
+              <!-- Highlights -->
+              <ul class="proj-highlights">
+                <li v-for="(h, hi) in proj.highlights" :key="hi">{{ h }}</li>
+              </ul>
+
+              <!-- Tags -->
+              <div class="proj-tags">
+                <span v-for="tag in proj.tags" :key="tag" class="proj-tag">{{ tag }}</span>
+              </div>
             </div>
-          </div>
-
-          <!-- Stats -->
-          <div class="proj-stats">
-            <div v-for="stat in proj.stats" :key="stat.label" class="proj-stat">
-              <span class="stat-value">{{ stat.value }}</span>
-              <span class="stat-label">{{ stat.label }}</span>
-            </div>
-          </div>
-
-          <!-- Highlights -->
-          <ul class="proj-highlights">
-            <li v-for="(h, hi) in proj.highlights" :key="hi">{{ h }}</li>
-          </ul>
-
-          <!-- Tags -->
-          <div class="proj-tags">
-            <span v-for="tag in proj.tags" :key="tag" class="proj-tag">{{ tag }}</span>
-          </div>
+          </BorderGlow>
         </div>
       </div>
     </div>
@@ -50,6 +64,8 @@
 
 <script setup>
 import { useScrollReveal } from '../composables/useScrollReveal.js'
+import BorderGlow from './BorderGlow.vue'
+
 defineProps({ data: Object })
 const { elRef, isRevealed } = useScrollReveal({ threshold: 0.05 })
 </script>
@@ -62,20 +78,15 @@ const { elRef, isRevealed } = useScrollReveal({ threshold: 0.05 })
 .proj-grid {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 20px;
+}
+
+.proj-card-wrapper {
+  width: 100%;
 }
 
 .proj-card {
-  background: var(--bg-elevated);
-  border-radius: var(--radius-lg);
   padding: 40px;
-  border: 1px solid var(--border);
-  transition: border-color 0.4s, background 0.4s, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.proj-card:hover {
-  border-color: var(--border-hover);
-  background: #0f0f0f;
-  transform: translateY(-2px);
 }
 
 /* Header */

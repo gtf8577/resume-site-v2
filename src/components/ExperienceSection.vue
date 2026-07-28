@@ -11,11 +11,23 @@
           <div class="exp-bar" :class="{ 'is-revealed': isRevealed }" :style="{ transitionDelay: (0.3 + idx * 0.12) + 's' }"></div>
           <div class="exp-content">
             <span class="exp-period">{{ exp.period }}</span>
-            <div class="exp-main">
-              <h3 class="exp-role">{{ exp.role }}</h3>
-              <p class="exp-company">{{ exp.company }}</p>
-              <p class="exp-desc">{{ exp.desc }}</p>
-            </div>
+            <BorderGlow
+              :borderRadius="20"
+              backgroundColor="rgba(11,11,24,0.95)"
+              glowColor="225 60 55"
+              :glowRadius="24"
+              :glowIntensity="0.7"
+              :coneSpread="22"
+              :edgeSensitivity="30"
+              :colors="['#0a84ff', '#6366f1', '#8b5cf6']"
+              :fillOpacity="0.25"
+            >
+              <div class="exp-main">
+                <h3 class="exp-role">{{ exp.role }}</h3>
+                <p class="exp-company">{{ exp.company }}</p>
+                <p class="exp-desc">{{ exp.desc }}</p>
+              </div>
+            </BorderGlow>
           </div>
         </div>
       </div>
@@ -25,6 +37,8 @@
 
 <script setup>
 import { useScrollReveal } from '../composables/useScrollReveal.js'
+import BorderGlow from './BorderGlow.vue'
+
 defineProps({ data: Object })
 const { elRef, isRevealed } = useScrollReveal()
 </script>
@@ -63,15 +77,7 @@ const { elRef, isRevealed } = useScrollReveal()
 }
 
 .exp-main {
-  background: var(--bg-elevated);
-  border-radius: var(--radius-md);
   padding: 32px;
-  border: 1px solid var(--border);
-  transition: border-color 0.4s, background 0.4s;
-}
-.exp-main:hover {
-  border-color: var(--border-hover);
-  background: #111;
 }
 
 .exp-role {

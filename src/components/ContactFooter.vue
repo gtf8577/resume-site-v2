@@ -21,6 +21,28 @@
         </a>
       </div>
 
+      <div class="footer-btn reveal" :class="{ 'is-revealed': isRevealed }" style="transition-delay: 0.35s">
+        <SpecularButton
+          size="lg"
+          radius="18"
+          tint="#6366f1"
+          tintOpacity="0.06"
+          textColor="#f0f0fa"
+          lineColor="#6366f1"
+          baseColor="#3b3b5c"
+          :intensity="1.2"
+          :shineSize="12"
+          :shineFade="35"
+          :thickness="1.2"
+          :speed="0.3"
+          :followMouse="true"
+          :proximity="300"
+          @click="sendEmail"
+        >
+          发送邮件
+        </SpecularButton>
+      </div>
+
       <p class="footer-copy reveal" :class="{ 'is-revealed': isRevealed }" style="transition-delay: 0.3s">
         © {{ year }} 高腾飞 · Designed with precision
       </p>
@@ -30,9 +52,15 @@
 
 <script setup>
 import { useScrollReveal } from '../composables/useScrollReveal.js'
-defineProps({ data: Object })
+import SpecularButton from './SpecularButton.vue'
+
+const props = defineProps({ data: Object })
 const { elRef, isRevealed } = useScrollReveal()
 const year = new Date().getFullYear()
+
+function sendEmail() {
+  window.location.href = `mailto:${props.data.contact.email}`
+}
 </script>
 
 <style scoped>
@@ -79,6 +107,10 @@ const year = new Date().getFullYear()
   font-size: 16px;
   font-weight: 500;
   letter-spacing: -0.01em;
+}
+
+.footer-btn {
+  margin-bottom: 60px;
 }
 
 .footer-copy {
